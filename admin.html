@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Nebula · 极简静态页</title>
+    <style>
+      :root{--bg:#0a0e1a;--text:#e8ecf4;--muted:#8b95ab;--accent:#6ee7ff;--accent2:#a78bfa;--card:rgba(255,255,255,.05);--border:rgba(255,255,255,.1)}
+      [data-theme=light]{--bg:#f4f7fc;--text:#111827;--muted:#5b657a;--accent:#0ea5e9;--accent2:#7c3aed;--card:rgba(255,255,255,.72);--border:rgba(0,0,0,.08)}
+      *{margin:0;padding:0;box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;overflow-x:hidden;transition:background .5s,color .5s}
+      .wrap{width:min(1000px,92vw);margin:0 auto}
+      .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:-1;animation:f 18s ease-in-out infinite}
+      .b1{width:500px;height:500px;top:-160px;left:-140px;background:radial-gradient(circle,#6ee7ff,transparent 70%)}
+      .b2{width:600px;height:600px;top:20%;right:-220px;background:radial-gradient(circle,#a78bfa,transparent 70%);animation-delay:-6s}
+      .b3{width:460px;height:460px;bottom:-180px;left:28%;background:radial-gradient(circle,#f472b6,transparent 70%);animation-delay:-12s}
+      @keyframes f{50%{transform:translate(40px,-50px) scale(1.1)}}
+      header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+      .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+      .logo{font-weight:800;text-decoration:none;color:var(--text)}
+      .logo b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+      #t{width:40px;height:40px;border-radius:50%;font-size:1rem;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--border);transition:transform .2s}
+      #t:hover{transform:rotate(20deg) scale(1.08)}
+      .hero{text-align:center;padding:clamp(70px,13vw,130px) 0 clamp(50px,9vw,100px)}
+      .badge{display:inline-block;padding:6px 16px;margin-bottom:20px;font-size:.82rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;background:var(--card)}
+      h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.18;font-weight:800}
+      .g{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 6s linear infinite}
+      @keyframes s{to{background-position:200% center}}
+      .lead{max-width:600px;margin:20px auto 0;color:var(--muted)}
+      .btn{display:inline-block;margin-top:34px;padding:13px 28px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 30px -12px var(--accent);transition:transform .2s}
+      .btn:hover{transform:translateY(-3px)}
+      .sec{padding:clamp(50px,8vw,85px) 0}
+      h2{text-align:center;font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;margin-bottom:36px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+      .card{padding:26px 24px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(12px);transition:transform .35s,box-shadow .35s,border-color .35s}
+      .card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 22px 45px -22px var(--accent)}
+      .card i{display:inline-block;font-style:normal;font-size:1.4rem;margin-bottom:12px}
+      .card h3{font-size:1.05rem;margin-bottom:6px}
+      .card p{color:var(--muted);font-size:.93rem}
+      footer{text-align:center;padding:36px 0 46px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--border)}
+      .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+      .rv.in{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+    </style>
+  </head>
+  <body>
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <header><div class="wrap nav">
+      <a class="logo" href="#">◆ <b>Nebula</b></a>
+      <button id="t" aria-label="切换主题">🌙</button>
+    </div></header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="badge rv">✨ 纯静态 · 零依赖 · 单文件</p>
+        <h1 class="rv">把想法，<span class="g">变成现实</span></h1>
+        <p class="lead rv">只用 HTML、CSS 和几行 JS 写成，双击打开就能用。</p>
+        <a class="btn rv" href="#f">开始探索 →</a>
+      </section>
+      <section class="sec" id="f">
+        <h2 class="rv">它有什么？</h2>
+        <div class="grid">
+          <div class="card rv"><i>🌗</i><h3>双主题切换</h3><p>基于 CSS 变量，一键平滑切换深色与浅色，并记住你的选择。</p></div>
+          <div class="card rv"><i>🎯</i><h3>滚动动画</h3><p>IntersectionObserver 监听视口，元素进入时优雅淡入。</p></div>
+          <div class="card rv"><i>🧩</i><h3>响应式布局</h3><p>Grid 与 clamp() 自适应，手机到桌面都舒服。</p></div>
+          <div class="card rv"><i>⚡</i><h3>极致轻量</h3><p>零依赖零请求，整个页面不到 10 KB，秒开不卡。</p></div>
+        </div>
+      </section>
+    </main>
+    <footer>© 2025 Nebula · 用 ❤️ 和几行代码制作</footer>
+    <script>
+      const r=document.documentElement,b=document.getElementById('t');
+      const set=t=>{r.dataset.theme=t;b.textContent=t==='light'?'☀️':'🌙'};
+      let s=null;try{s=localStorage.getItem('theme')}catch(e){}
+      set(s||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
+      b.onclick=()=>{const n=r.dataset.theme==='light'?'dark':'light';set(n);try{localStorage.setItem('theme',n)}catch(e){}};
+      const io=new IntersectionObserver(es=>es.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      }),{threshold:.15});
+      document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+    </script>
+  </body>
+</html>
